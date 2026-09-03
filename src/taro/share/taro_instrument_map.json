@@ -244,6 +244,7 @@
     "serial": "S25003159",
     "device": "Pyranometer MS-80SH, Eko Instruments",
     "station": "TARO-OSCM (Cape Verde)",
+    "wrmc_id": 87005,
     "date_purchase": "2025-02"
   },
   // TARO-Melpitz
@@ -306,7 +307,6 @@
     "serial": "S25003990",
     "device": "Pyranometer MS-80SH, Eko Instruments",
     "station": "TARO-Melpitz",
-    "wrmc_id": 87005,
     "date_purchase": "2025-04"
   },
   "A202500066": {
