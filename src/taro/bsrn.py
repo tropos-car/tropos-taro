@@ -596,8 +596,6 @@ class BSRN:
         # add required LR4000 metadata
         # iterate catalog variables, look for long wave radiation
         for var in self._attrs_catalog.values():
-            if var.startswith("dummy"):
-                continue
             if var["standard_name"][0] != "surface_downwelling_longwave_flux_in_air":
                 continue
             date_of_change = pd.to_datetime(var["time"][-1])
@@ -724,8 +722,6 @@ class BSRN:
         
         # iterate catalog variables, only radiation related
         for var in self._attrs_catalog.values():
-            if var.startswith("dummy"):
-                continue
             if var["standard_name"][0] not in class2dict(QUANTITIES.RADIATION):
                 continue
 
@@ -757,8 +753,6 @@ class BSRN:
         ]
         # iterate catalog variables, only radiation related
         for var in self._attrs_catalog.values():
-            if var.startswith("dummy"):
-                continue
             if var["standard_name"][0] not in mapping:
                 continue
             # iterate all changes:
