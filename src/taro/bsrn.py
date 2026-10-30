@@ -458,6 +458,9 @@ class BSRN:
         end = month_period.end_time
         full_range =  pd.date_range(start=start, end=end, freq='1min')
         l1b = l1b.reindex(time=full_range)
+
+        # add a dummy variable of nun values
+        l1b = l1b.assign({"dummy":("time",np.full(l1b.time.size,np.nan))})
                                     
         return l1b,attrs_catalog
 
@@ -767,13 +770,20 @@ class BSRN:
         lines= [
             "*C0100\n"
         ]
-        ghi_var = list(self._l1b.filter_by_attrs(standard_name="surface_downwelling_shortwave_flux_in_air"))[0]
-        dni_var = list(self._l1b.filter_by_attrs(standard_name="surface_direct_along_beam_shortwave_flux_in_air"))[0]
-        dhi_var = list(self._l1b.filter_by_attrs(standard_name="surface_diffuse_downwelling_shortwave_flux_in_air"))[0]
-        lw_var = list(self._l1b.filter_by_attrs(standard_name="surface_downwelling_longwave_flux_in_air"))[0]
-        tair_var = list(self._l1b.filter_by_attrs(standard_name="air_temperature"))[0]
-        rh_var = list(self._l1b.filter_by_attrs(standard_name="relative_humidity"))[0]
-        pres_var = list(self._l1b.filter_by_attrs(standard_name="air_pressure"))[0]
+        ghi_var = list(self._l1b.filter_by_attrs(standard_name="surface_downwelling_shortwave_flux_in_air"))
+        ghi_var = "dummy" if len(ghi_var)==0 else ghi_var[0]
+        dni_var = list(self._l1b.filter_by_attrs(standard_name="surface_direct_along_beam_shortwave_flux_in_air"))
+        dni_var = "dummy" if len(dni_var)==0 else dni_var[0]
+        dhi_var = list(self._l1b.filter_by_attrs(standard_name="surface_diffuse_downwelling_shortwave_flux_in_air"))
+        dhi_var = "dummy" if len(dhi_var)==0 else dhi_var[0]
+        lw_var = list(self._l1b.filter_by_attrs(standard_name="surface_downwelling_longwave_flux_in_air"))
+        lw_var = "dummy" if len(lw_var)==0 else lw_var[0]
+        tair_var = list(self._l1b.filter_by_attrs(standard_name="air_temperature"))
+        tair_var = "dummy" if len(tair_var)==0 else tair_var[0]
+        rh_var = list(self._l1b.filter_by_attrs(standard_name="relative_humidity"))
+        rh_var = "dummy" if len(rh_var)==0 else rh_var[0]
+        pres_var = list(self._l1b.filter_by_attrs(standard_name="air_pressure"))
+        pres_var = "dummy" if len(pres_var)==0 else pres_var[0]
 
         ds = self._l1b
         for i in range(ds.time.size):
@@ -840,8 +850,10 @@ class BSRN:
         lines= [
             "*C4000\n"
         ]
-        pgetemp_var = list(self._l1b.filter_by_attrs(standard_name="temperature_of_sensor"))[0]
-        lw_var = list(self._l1b.filter_by_attrs(standard_name="surface_downwelling_longwave_flux_in_air"))[0]
+        pgetemp_var = list(self._l1b.filter_by_attrs(standard_name="temperature_of_sensor"))
+        pgetemp_var = "dummy" if len(pgetemp_var)==0 else pgetemp_var[0]
+        lw_var = list(self._l1b.filter_by_attrs(standard_name="surface_downwelling_longwave_flux_in_air"))
+        lw_var = "dummy" if len(lw_var)==0 else lw_var[0]
 
         ds = self._l1b
         for i in range(ds.time.size):
