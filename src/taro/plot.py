@@ -131,7 +131,7 @@ class TAROQuicklooks:
                 varlabel = f"{label} - {device}\n{id}"
             else:
                 varlabel = label
-            values = dsp[var].values if unit is None else (dsp[var].values*Unit(dsp[var].attrs['units'])).to(unit).value
+            values = dsp[var].values.copy() if unit is None else (dsp[var].values*Unit(dsp[var].attrs['units'])).to(unit).value
             values *= scale
             values += add_offset
             pl, = ax.plot(dsp.time.values, values, label=varlabel, **kwargs)

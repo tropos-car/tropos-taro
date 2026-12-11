@@ -220,7 +220,7 @@ def merge_with_rename(dss, dim='time', override=[]):
                     keyr = '_'.join(key.split('_')[:-1])
                 else:
                     keyr = key
-                no = int(np.sum([True for key in dsm if key.startswith(keyr)]))
+                no = int(np.sum([True for key in dsm if key.startswith(keyr)]))+1
                 dsm = dsm.assign({keyr + f"_{no}": ds[key]})
             else:
                 dsm = dsm.assign({key: ds[key]})
