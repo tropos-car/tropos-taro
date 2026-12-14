@@ -261,8 +261,7 @@ def ql_data(input_files, output_path, skip_exists, config,dpi):
             # load additional data based on timezone information
             if config["tzinfo"] is not None:
                 offset = taro.utils.tz_offset(config["tzinfo"])
-                add_date = (np.datetime64(fname_info["dt"]) - np.timedelta64(offset,"s")).astype("datetime64[D]")
-                add_date = pd.to_datetime(add_date)
+                add_date = pd.to_datetime(fname_info["dt"]) - pd.Timedelta(np.sign(offset),'D')
                 add_file = fn.replace(f"{fname_info['dt']:%Y/%m/%Y-%m-%d}",f"{add_date:%Y/%m/%Y-%m-%d}")
                 if os.path.exists(add_file):
                     add_ds = xr.load_dataset(add_file)
@@ -346,8 +345,7 @@ def ql_quality(input_files: list, output_path: str, skip_exists:bool, config: di
             tz_applied = False
             if config["tzinfo"] is not None:
                 offset = taro.utils.tz_offset(config["tzinfo"])
-                add_date = (np.datetime64(fname_info["dt"]) - np.timedelta64(offset,"s")).astype("datetime64[D]")
-                add_date = pd.to_datetime(add_date)
+                add_date = pd.to_datetime(fname_info["dt"]) - pd.Timedelta(np.sign(offset),'D')
                 add_file = fn.replace(f"{fname_info['dt']:%Y/%m/%Y-%m-%d}",f"{add_date:%Y/%m/%Y-%m-%d}")
 
                 if os.path.exists(add_file):
@@ -1323,8 +1321,7 @@ def wiser_quicklook(input_files,
             tz_applied = False
             if config["tzinfo"] is not None:
                 offset = taro.utils.tz_offset(config["tzinfo"])
-                add_date = (np.datetime64(fname_info["dt"]) - np.timedelta64(offset,"s")).astype("datetime64[D]")
-                add_date = pd.to_datetime(add_date)
+                add_date = pd.to_datetime(fname_info["dt"]) - pd.Timedelta(np.sign(offset),'D')
                 add_file = fn.replace(f"{fname_info['dt']:%Y/%m/%Y-%m-%d}",f"{add_date:%Y/%m/%Y-%m-%d}")
                 if os.path.exists(add_file):
                     add_ds = xr.load_dataset(add_file)
